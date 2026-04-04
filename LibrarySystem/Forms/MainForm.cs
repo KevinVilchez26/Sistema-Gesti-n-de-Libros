@@ -60,15 +60,26 @@ namespace LibrarySystem.Forms
                 BackColor = Color.White
             };
 
+            string imgPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\Images\library_background.png");
+            if (System.IO.File.Exists(imgPath))
+            {
+                mainPanel.BackgroundImage = Image.FromFile(imgPath);
+                mainPanel.BackgroundImageLayout = ImageLayout.Stretch;
+            }
+
+            Panel overlayPanel = new Panel { Dock = DockStyle.Fill, BackColor = Color.FromArgb(200, 255, 255, 255) };
+            mainPanel.Controls.Add(overlayPanel);
+
             lblTitle = new Label
             {
                 Text = "BIENVENIDO AL SISTEMA DE BIBLIOTECA",
                 Font = new Font("Segoe UI", 24, FontStyle.Bold),
-                ForeColor = Color.FromArgb(127, 140, 141),
+                ForeColor = Color.FromArgb(41, 128, 185),
                 Dock = DockStyle.Fill,
-                TextAlign = ContentAlignment.MiddleCenter
+                TextAlign = ContentAlignment.MiddleCenter,
+                BackColor = Color.Transparent
             };
-            mainPanel.Controls.Add(lblTitle);
+            overlayPanel.Controls.Add(lblTitle);
 
             this.Controls.Add(mainPanel);
             this.Controls.Add(sideMenu);
